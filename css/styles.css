@@ -365,14 +365,14 @@ body {
     color: var(--muted);
 }
 
-.bar {
+.skill-bar {
     height: 8px;
     border-radius: 4px;
     background: var(--primary-soft);
     overflow: hidden;
 }
 
-.bar i {
+.skill-bar i {
     display: block;
     height: 100%;
     width: 0;
@@ -382,7 +382,7 @@ body {
 }
 
 /* 进入视口后展开 */
-.visible .bar i {
+.visible .skill-bar i {
     width: var(--w);
 }
 
@@ -503,7 +503,7 @@ footer {
 
 /* 尊重系统"减少动态效果"设置 */
 @media (prefers-reduced-motion: reduce) {
-    body, .avatar, .reveal, .bar i {
+    body, .avatar, .reveal, .skill-bar i {
         animation: none !important;
         transition: none !important;
     }
