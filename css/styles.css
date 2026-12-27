@@ -1,5 +1,7 @@
-/* 小站样式 —— 无外链字体/图标，系统字体栈，动画只用 transform/opacity */
-:root {
+/* 总共—— 无外链字体/图标，系统字体栈，动画只用 transform/opacity */
+/* 亮色：:root 兜底（避免先加载丢css）与 data-theme="light" 共用一套 */
+:root,
+:root[data-theme="light"] {
     --bg: #faf8ff;
     --surface: #ffffff;
     --text: #2b2440;
@@ -12,22 +14,7 @@
     --navbar-bg: rgba(250, 248, 255, 0.85);
 }
 
-/* 夜间模式：跟随系统 prefers-color-scheme */
-@media (prefers-color-scheme: dark) {
-    :root {
-        --bg: #181422;
-        --surface: #241e33;
-        --text: #e8e2f5;
-        --muted: #a49cbc;
-        --primary: #b69cff;
-        --primary-soft: #3a2f55;
-        --accent: #9d7bd4;
-        --shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
-        --navbar-bg: rgba(24, 20, 34, 0.85);
-    }
-}
-
-/* 用户手动切换时：data-theme="dark" 强制夜间，data-theme="light" 强制日间 */
+/* 暗色：data-theme="dark" 一套 */
 :root[data-theme="dark"] {
     --bg: #181422;
     --surface: #241e33;
@@ -38,18 +25,6 @@
     --accent: #9d7bd4;
     --shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
     --navbar-bg: rgba(24, 20, 34, 0.85);
-}
-
-:root[data-theme="light"] {
-    --bg: #faf8ff;
-    --surface: #ffffff;
-    --text: #2b2440;
-    --muted: #6b6480;
-    --primary: #6750a4;
-    --primary-soft: #eaddff;
-    --accent: #9d7bd4;
-    --shadow: 0 2px 10px rgba(43, 36, 64, 0.08);
-    --navbar-bg: rgba(250, 248, 255, 0.85);
 }
 
 * {
