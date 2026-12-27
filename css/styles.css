@@ -9,6 +9,7 @@
     --accent: #9d7bd4;
     --radius: 16px;
     --shadow: 0 2px 10px rgba(43, 36, 64, 0.08);
+    --navbar-bg: rgba(250, 248, 255, 0.85);
 }
 
 /* 夜间模式：跟随系统 prefers-color-scheme */
@@ -22,6 +23,7 @@
         --primary-soft: #3a2f55;
         --accent: #9d7bd4;
         --shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+        --navbar-bg: rgba(24, 20, 34, 0.85);
     }
 }
 
@@ -35,6 +37,7 @@
     --primary-soft: #3a2f55;
     --accent: #9d7bd4;
     --shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    --navbar-bg: rgba(24, 20, 34, 0.85);
 }
 
 :root[data-theme="light"] {
@@ -46,6 +49,7 @@
     --primary-soft: #eaddff;
     --accent: #9d7bd4;
     --shadow: 0 2px 10px rgba(43, 36, 64, 0.08);
+    --navbar-bg: rgba(250, 248, 255, 0.85);
 }
 
 * {
@@ -84,7 +88,7 @@ body {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(250, 248, 255, 0.85);
+    background: var(--navbar-bg);
     backdrop-filter: blur(8px);
     box-shadow: var(--shadow);
 }
