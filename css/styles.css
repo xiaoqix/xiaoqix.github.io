@@ -390,6 +390,31 @@ body {
     width: var(--w);
 }
 
+/* ---------- 建站计时器 ---------- */
+.uptime-wrap {
+    text-align: center;
+}
+
+.uptime-label {
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.uptime-text {
+    font-size: clamp(1.1rem, 3.5vw, 1.6rem);
+    color: var(--text);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.uptime-num {
+    display: inline-block;
+    min-width: 2ch;
+    color: var(--primary);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;   /* 等宽数字，避免跳动 */
+}
+
 /* ---------- 联系 ---------- */
 .contact-links {
     display: flex;

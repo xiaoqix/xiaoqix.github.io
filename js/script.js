@@ -55,7 +55,35 @@
         });
     }
 
-    // 4. 夜间模式：跟随系统 + 手动切换记忆
+    // 4. 建站计时器：从建站时间开始累计
+    (function uptime() {
+        var start = new Date('2023-10-20T08:13:00');   // 建站时间
+        var dEl = document.getElementById('days');
+        var hEl = document.getElementById('hours');
+        var mEl = document.getElementById('minutes');
+        var sEl = document.getElementById('seconds');
+        if (!dEl || !hEl || !mEl || !sEl) return;
+
+        function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+        function tick() {
+            var diff = Date.now() - start.getTime();
+            if (diff < 0) diff = 0;                       // 防止建站时间在未来
+            var days = Math.floor(diff / 86400000);       // 1000*60*60*24
+            var hours = Math.floor(diff % 86400000 / 3600000);
+            var mins = Math.floor(diff % 3600000 / 60000);
+            var secs = Math.floor(diff % 60000 / 1000);
+            dEl.textContent = days;
+            hEl.textContent = pad(hours);
+            mEl.textContent = pad(mins);
+            sEl.textContent = pad(secs);
+        }
+
+        tick();
+        setInterval(tick, 1000);
+    })();
+
+    // 5. 夜间模式：跟随系统 + 手动切换记忆
     var root = document.documentElement;
     var toggleBtn = document.getElementById('themeToggle');
     var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
