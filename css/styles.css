@@ -235,7 +235,7 @@ body {
 /* ---------- 统计 ---------- */
 .stats {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
 }
 
@@ -262,7 +262,7 @@ body {
 /* ---------- 日常卡片 ---------- */
 .cards {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
 }
 
@@ -358,7 +358,29 @@ footer {
     padding: 30px 20px 40px;
 }
 
-/* ---------- 响应式 ---------- */
+/* ---------- 响应式：三档断点 ---------- */
+
+/* 平板 641px ~ 1024px */
+@media (min-width: 641px) and (max-width: 1024px) {
+    .container, .nav-container {
+        max-width: 720px;
+    }
+
+    .hero {
+        padding: 70px 20px 50px;
+    }
+
+    /* 统计 3 列保持，卡片 2 列更舒适 */
+    .stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* 手机 ≤ 640px */
 @media (max-width: 640px) {
     .nav-menu {
         position: fixed;
@@ -380,12 +402,41 @@ footer {
         display: flex;
     }
 
+    .hero {
+        padding: 50px 16px 40px;
+    }
+
+    .hero-title {
+        font-size: 1.6rem;
+    }
+
+    /* 全部单列，避免拥挤 */
     .stats {
         grid-template-columns: 1fr;
     }
 
     .cards {
         grid-template-columns: 1fr;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* 电脑 ≥ 1025px：加大容器、卡片 3 列 */
+@media (min-width: 1025px) {
+    .container, .nav-container {
+        max-width: 960px;
+    }
+
+    .hero {
+        padding: 110px 20px 90px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }
 
