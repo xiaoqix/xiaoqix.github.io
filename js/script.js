@@ -54,4 +54,35 @@
             if (e.target.matches('.nav-link')) menu.classList.remove('open');
         });
     }
+
+    // 4. 夜间模式：跟随系统 + 手动切换记忆
+    var root = document.documentElement;
+    var toggleBtn = document.getElementById('themeToggle');
+    var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    // 读取手动选择（没有则跟随系统）
+    function applyTheme() {
+        var saved = localStorage.getItem('theme');   // 'dark' / 'light' / null
+        var isDark = saved ? saved === 'dark' : darkQuery.matches;
+        root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        if (toggleBtn) toggleBtn.textContent = isDark ? '☀️' : '🌙';
+    }
+
+    // 首次应用
+    applyTheme();
+
+    // 系统主题变化时，若用户没手动选过，则自动跟随
+    darkQuery.addEventListener('change', function () {
+        if (!localStorage.getItem('theme')) applyTheme();
+    });
+
+    // 点击按钮：手动切换并记忆
+    if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+            var nowDark = root.getAttribute('data-theme') === 'dark';
+            var next = nowDark ? 'light' : 'dark';
+            localStorage.setItem('theme', next);
+            applyTheme();
+        });
+    }
 })();
