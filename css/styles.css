@@ -12,9 +12,10 @@
     --navbar-bg: rgba(250, 248, 255, 0.85);
 }
 
-/* 夜间模式：跟随系统 prefers-color-scheme */
+/* 夜间模式：跟随系统，仅当用户从没手动选过（data-theme 未设置）时才生效 */
+/* :not([data-theme=...]) 守卫：用户点过按钮后媒体查询自动让路，避免压住手动选择 */
 @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme="dark"]):not([data-theme="light"]) {
         --bg: #181422;
         --surface: #241e33;
         --text: #e8e2f5;

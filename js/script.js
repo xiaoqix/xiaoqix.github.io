@@ -83,34 +83,31 @@
         setInterval(tick, 1000);
     })();
 
-    // 5. 夜间模式：跟随系统 + 手动切换记忆
+    // 5. 夜间模式：每次打开都跟随系统，点按钮仅临时切换当前页（不做任何记录）
     var root = document.documentElement;
     var toggleBtn = document.getElementById('themeToggle');
     var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
-    // 读取手动选择（没有则跟随系统）
+    // 纯按系统设置应用主题
     function applyTheme() {
-        var saved = localStorage.getItem('theme');   // 'dark' / 'light' / null
-        var isDark = saved ? saved === 'dark' : darkQuery.matches;
+        var isDark = darkQuery.matches;
         root.setAttribute('data-theme', isDark ? 'dark' : 'light');
         if (toggleBtn) toggleBtn.textContent = isDark ? '☀️' : '🌙';
     }
 
-    // 首次应用
+    // 打开页面：直接跟随系统
     applyTheme();
 
-    // 系统主题变化时，若用户没手动选过，则自动跟随
-    darkQuery.addEventListener('change', function () {
-        if (!localStorage.getItem('theme')) applyTheme();
-    });
+    // 系统主题变了，自动跟着切
+    darkQuery.addEventListener('change', applyTheme);
 
-    // 点击按钮：手动切换并记忆
+    // 点按钮：只临时翻转当前页的明暗，不存 localStorage，刷新即还原
     if (toggleBtn) {
         toggleBtn.addEventListener('click', function () {
             var nowDark = root.getAttribute('data-theme') === 'dark';
-            var next = nowDark ? 'light' : 'dark';
-            localStorage.setItem('theme', next);
-            applyTheme();
+            var next = !nowDark;
+            root.setAttribute('data-theme', next ? 'dark' : 'light');
+            toggleBtn.textContent = next ? '☀️' : '🌙';
         });
     }
 })();
